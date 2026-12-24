@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=yerianny1">
+    <link rel="stylesheet" href="CCSB.css?v=yerianny2">
 </head>
-<body>
+<body data-iv-fecha="2027-11-06T19:00:00-04:00">
     <!-- Reproductor de música -->
     <div id="musicPlayer" class="music-player" style="display: none;">
         <button id="musicToggle" class="music-button" title="Reproducir/Pausar música" aria-label="Reproducir o pausar música">
@@ -80,6 +80,15 @@
                 </div>
             </div>
             <p class="quote">Cada segundo nos acerca a la maravilla</p>
+            <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
+            <div class="pase" data-iv-solo="personal" hidden>
+                <img src="deco-llave.webp" alt="" width="264" height="640">
+                <div>
+                    <p>La puerta se abre para</p>
+                    <h3 data-iv="nombre"></h3>
+                    <p><span data-iv="lugares"></span> <span data-iv="para"></span></p>
+                </div>
+            </div>
         </section>
 
         <div class="suit-divider" aria-hidden="true">
@@ -101,7 +110,7 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                         Día
                     </h4>
-                    <p>Sábado 20 de Marzo, 2027</p>
+                    <p>Sábado 6 de Noviembre, 2027</p>
                     <p class="event-time">7:00 pm</p>
                     <p class="event-note">La recepción sigue a la bienvenida</p>
                 </div>
@@ -177,10 +186,11 @@
             <img src="deco-llave-corazon.webp" alt="" class="deco deco-heartkey float-b">
             <h2 class="script-title">Confirma tu Asistencia</h2>
             <div class="gold-rule"><span>♠</span></div>
-            <p class="section-subtitle">Por favor confirma tu asistencia a más tardar el 10 de Marzo de 2027</p>
+            <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte</p>
             <img src="deco-conejo.webp" alt="Conejo blanco con reloj" class="section-icon rabbit-icon hop">
             <p class="late-note">¡Es tarde, es tarde! No faltes a esta cita.</p>
-            <button class="btn-alice" onclick="confirmAttendance()">Confirmar Asistencia</button>
+            <!-- Confirmación del panel de Invitavale: se dibuja sola -->
+            <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div>
         </section>
 
         <!-- Footer -->
@@ -194,7 +204,7 @@
             <div class="footer-content">
                 <p>Con cariño,</p>
                 <h3>Yerianny</h3>
-                <p class="footer-date">20 de Marzo, 2027</p>
+                <p class="footer-date">6 de Noviembre, 2027</p>
             </div>
             <!-- Foto 3: última sección, debajo del texto -->
             <figure class="photo-band footer-photo">
@@ -234,6 +244,7 @@
         } catch(e) {}
     })();
     </script>
-    <script src="JAVAB.js?v=yerianny1" defer></script>
+    <script src="JAVAB.js?v=yerianny2" defer></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

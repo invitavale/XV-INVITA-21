@@ -8,7 +8,7 @@
 let isPlaying = false;
 let introDone = false;
 
-const EVENT_DATE = new Date('2027-03-20T19:00:00-04:00'); // 7:00 pm hora RD (fecha de ejemplo)
+const EVENT_DATE = new Date(document.body.dataset.ivFecha) /* la fecha va en <body data-iv-fecha> */; // 7:00 pm hora RD (fecha de ejemplo)
 // AQUÍ VA ESTO: pega los enlaces reales cuando los tengas
 const MAPS_URL   = ''; // Google Maps del lugar
 const PHOTOS_URL = ''; // álbum para compartir fotos
@@ -271,9 +271,6 @@ function showGifts() {
     openLink(GIFTS_URL);
 }
 
-function confirmAttendance() {
-    openLink(RSVP_URL);
-}
 
 // Toast
 function showToast(title, message) {
@@ -285,3 +282,9 @@ function showToast(title, message) {
     toast.classList.add('show');
     setTimeout(function () { toast.classList.remove('show'); }, 4000);
 }
+
+// Los nombres muy largos usan una letra más pequeña en la tarjeta
+document.addEventListener('invitavale:listo', e => {
+    const pase = document.querySelector('.pase');
+    if (pase && e.detail) pase.classList.toggle('nombre-largo', e.detail.nombre.length > 24);
+});

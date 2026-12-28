@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yerianny - Mis XV Años</title>
+    <meta name="description" content="Estás invitado a mis XV años. Toca para abrir la invitación.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Yerianny - Mis XV Años">
+    <meta property="og:description" content="Estás invitado a mis XV años. Toca para abrir la invitación.">
+    <meta property="og:url" content="https://invitavale.com/XV-INVITA-21/">
+    <meta property="og:image" content="https://invitavale.com/XV-INVITA-21/portada-compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#FBF6EC">
     <link rel="preload" as="image" href="intro-poster.jpg">
     <link rel="preload" as="image" href="portada.jpg">
@@ -11,9 +20,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="CCSB.css?v=yerianny2">
+    <link rel="stylesheet" href="CCSB.css?v=4">
+    <link rel="stylesheet" href="maravilla.css?v=4">
 </head>
-<body data-iv-fecha="2027-11-06T19:00:00-04:00">
+<body data-iv-fecha="2027-12-31T19:00:00-04:00">
     <!-- Reproductor de música -->
     <div id="musicPlayer" class="music-player" style="display: none;">
         <button id="musicToggle" class="music-button" title="Reproducir/Pausar música" aria-label="Reproducir o pausar música">
@@ -54,32 +64,39 @@
 
     <main class="content">
 
-        <!-- Cuenta regresiva -->
-        <section class="section countdown-section">
-            <img src="deco-carta-corazon.webp" alt="" class="deco deco-card-left float-a">
-            <img src="deco-carta-pica.webp" alt="" class="deco deco-card-right float-b">
-            <img src="deco-reloj.webp" alt="Reloj de bolsillo" class="section-icon watch-icon swing">
-            <h2 class="label-caps">Faltan</h2>
-            <div class="gold-rule"><span>♥</span></div>
-            <div class="countdown-container">
-                <div class="countdown-item">
-                    <div class="countdown-number" id="days">00</div>
-                    <div class="countdown-label">Días</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="hours">00</div>
-                    <div class="countdown-label">Horas</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="minutes">00</div>
-                    <div class="countdown-label">Minutos</div>
-                </div>
-                <div class="countdown-item">
-                    <div class="countdown-number" id="seconds">00</div>
-                    <div class="countdown-label">Segundos</div>
-                </div>
+        <!-- Caída por la madriguera: los objetos pasan volando al hacer scroll -->
+        <section class="caida" id="caida" aria-label="Cayendo al País de las Maravillas">
+            <div class="caida-fija">
+                <div class="tunel" aria-hidden="true"></div>
+                <div class="objetos" aria-hidden="true"><img src="deco-carta-corazon.webp" alt="" data-x="-1" data-y="-0.7" data-s="0.0" style="width:110px"><img src="deco-taza.webp" alt="" data-x="0.95" data-y="0.55" data-s="0.05" style="width:150px"><img src="deco-llave.webp" alt="" data-x="-0.8" data-y="0.9" data-s="0.11" style="width:62px"><img src="deco-sombrero.webp" alt="" data-x="0.9" data-y="-0.8" data-s="0.17" style="width:150px"><img src="deco-drink-me.webp" alt="" data-x="-1" data-y="0.25" data-s="0.23" style="width:100px"><img src="deco-carta-pica.webp" alt="" data-x="0.7" data-y="1" data-s="0.29" style="width:110px"><img src="deco-eat-me.webp" alt="" data-x="-0.55" data-y="-1" data-s="0.35" style="width:130px"><img src="deco-corona.webp" alt="" data-x="1" data-y="-0.1" data-s="0.41" style="width:130px"><img src="deco-llave-corazon.webp" alt="" data-x="-0.9" data-y="0.65" data-s="0.46" style="width:110px"><img src="deco-reloj.webp" alt="" data-x="0.45" data-y="-1" data-s="0.5" style="width:110px"></div>
+                <p class="caida-t t1">Cayendo,<br>cayendo…</p>
+                <p class="caida-t t2">hasta la noche<br>de mis quince</p>
+                <div class="salida" aria-hidden="true"></div>
             </div>
-            <p class="quote">Cada segundo nos acerca a la maravilla</p>
+        </section>
+
+        <!-- Cuenta regresiva: el reloj marca la hora real -->
+        <section class="section cuenta">
+            <div class="reloj sube">
+                <img src="deco-reloj.webp" alt="Reloj de bolsillo">
+                <svg viewBox="0 0 473 640" aria-hidden="true">
+                    <defs><radialGradient id="esfera"><stop offset=".55" stop-color="#FBEBD3"/><stop offset="1" stop-color="#E9CDA6"/></radialGradient></defs>
+                    <ellipse cx="233" cy="384" rx="166" ry="178" fill="url(#esfera)"/>
+                    <g id="numeros"></g>
+                    <g id="mHora"><path d="M233 384m-5 14l5-114l5 114z"/><circle cx="233" cy="318" r="9"/></g>
+                    <g id="mMin"><path d="M233 384m-4 18l4-160l4 160z"/><circle cx="233" cy="284" r="6"/></g>
+                    <g id="mSeg"><path d="M232 414h2V236h-2z"/></g>
+                    <circle cx="233" cy="384" r="9" fill="#8C6A36"/>
+                </svg>
+                <img class="gema" src="deco-corazon.webp" alt="">
+            </div>
+            <h2 class="script-title sube">Faltan</h2>
+            <div class="countdown-container sube">
+                <div class="countdown-item"><div class="countdown-number" id="days">00</div><div class="countdown-label">Días</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">Horas</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">Minutos</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">Segundos</div></div>
+            </div>
             <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
             <div class="pase" data-iv-solo="personal" hidden>
                 <img src="deco-llave.webp" alt="" width="264" height="640">
@@ -91,139 +108,112 @@
             </div>
         </section>
 
-        <div class="suit-divider" aria-hidden="true">
-            <span class="suit-pill"><img src="deco-pica.webp" alt=""><img src="deco-corazon.webp" alt=""><img src="deco-trebol.webp" alt=""></span>
-        </div>
-
-        <!-- Fecha y Lugar -->
-        <section class="section events-section">
-            <img src="deco-llave.webp" alt="" class="deco deco-key float-b">
-            <img src="deco-taza.webp" alt="" class="deco deco-teacup float-a">
-            <div class="event-card">
-                <span class="corner c-tl">♠</span><span class="corner c-tr">♥</span>
-                <span class="corner c-bl">♣</span><span class="corner c-br">♦</span>
-                <img src="deco-corona.webp" alt="Corona" class="section-icon crown-icon pulse">
-                <h3 class="script-title">Fiesta de XV Años</h3>
-                <div class="gold-rule"><span>♥</span></div>
-                <div class="event-details">
-                    <h4>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                        Día
-                    </h4>
-                    <p>Sábado 6 de Noviembre, 2027</p>
-                    <p class="event-time">7:00 pm</p>
-                    <p class="event-note">La recepción sigue a la bienvenida</p>
-                </div>
-                <div class="gold-rule small"><span>♦</span></div>
-                <div class="event-details">
-                    <h4>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
-                        Lugar
-                    </h4>
-                    <p>Salón Jardín Encantado</p>
-                    <p class="event-address">Calle Ejemplo #123, Sector Ficticio<br>Ciudad de Ejemplo</p>
-                </div>
-                <button class="btn-alice" onclick="openLocation('reception')">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.5" fill="#3F5D82"/></svg>
-                    ¿Cómo llegar?
-                </button>
-            </div>
-        </section>
-
-        <!-- Foto 1 -->
-        <figure class="photo-band">
-            <img src="foto-1.jpg" alt="Yerianny en el País de las Maravillas" loading="lazy">
-        </figure>
-
-        <div class="suit-divider" aria-hidden="true">
-            <span class="suit-pill"><img src="deco-pica.webp" alt=""><img src="deco-corazon.webp" alt=""><img src="deco-trebol.webp" alt=""></span>
-        </div>
-
-        <!-- Fiesta -->
-        <section class="section party-section">
-            <img src="deco-carta-pica.webp" alt="" class="deco deco-card-left2 float-b">
-            <img src="deco-carta-corazon.webp" alt="" class="deco deco-card-right2 float-a">
-            <h2 class="script-title">Detalles</h2>
-            <div class="gold-rule"><span>♣</span></div>
-            <p class="section-subtitle">Hagamos juntos una fiesta épica. Aquí algunos detalles a tener en cuenta.</p>
-
-            <div class="party-grid">
-                <div class="party-card">
-                    <img src="deco-sombrero.webp" alt="Sombrero" class="card-icon hat-icon">
-                    <h3>Código de Vestimenta</h3>
-                    <p>Formal</p>
-                    <button class="btn-alice" onclick="showDressCode()">Ver más</button>
-                </div>
-
-                <div class="party-card">
-                    <div class="card-icon camera-icon">
-                        <svg width="78" height="78" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="6" y="18" width="52" height="36" rx="6" fill="#3F5D82"/>
-                            <rect x="24" y="10" width="16" height="10" rx="2" fill="#3F5D82"/>
-                            <circle cx="32" cy="36" r="12" fill="#FBF6EC" stroke="#B8935A" stroke-width="2"/>
-                            <circle cx="32" cy="36" r="6" fill="#3F5D82"/>
-                            <path d="M47 23.5c-1.2-1.6-3.6-.6-3 1.2.4 1.2 3 3 3 3s2.6-1.8 3-3c.6-1.8-1.8-2.8-3-1.2z" fill="#B23A48"/>
-                        </svg>
+        <!-- Fecha y lugar: dos naipes que se voltean -->
+        <section class="section naipes">
+            <h2 class="script-title sube">La fiesta</h2>
+            <p class="section-subtitle sube">Toca las cartas para voltearlas</p>
+            <div class="mesa">
+                <div class="naipe" data-giro="-5"><div class="hoja">
+                    <div class="dorso"><img src="deco-corona.webp" alt=""></div>
+                    <div class="cara negra">
+                        <span class="esq">A<img src="deco-pica.webp" alt=""></span><span class="esq fin">A<img src="deco-pica.webp" alt=""></span>
+                        <h3>Cuándo</h3>
+                        <p class="grande">31</p>
+                        <p class="mes">Diciembre 2027</p>
+                        <p>Viernes, 7:00 pm</p>
                     </div>
-                    <h3>Comparte tus Fotos</h3>
-                    <p>Ayúdanos a capturar cada momento, sube las fotos que tomes durante la fiesta.</p>
-                    <button class="btn-alice" onclick="sharePhotos()">Subir Fotos</button>
-                </div>
+                </div></div>
+                <div class="naipe" data-giro="5"><div class="hoja">
+                    <div class="dorso"><img src="deco-corona.webp" alt=""></div>
+                    <div class="cara roja">
+                        <span class="esq">Q<img src="deco-corazon.webp" alt=""></span><span class="esq fin">Q<img src="deco-corazon.webp" alt=""></span>
+                        <h3>Dónde</h3>
+                        <img class="figura" src="deco-corona.webp" alt="">
+                        <p class="lugar">Salón Jardín Encantado</p>
+                        <p>Calle Ejemplo #123<br>Ciudad de Ejemplo</p>
+                        <button class="btn-alice" type="button" onclick="event.stopPropagation();openLocation()">Cómo llegar</button>
+                    </div>
+                </div></div>
             </div>
         </section>
 
-        <!-- Foto 2 -->
-        <figure class="photo-band">
-            <img src="foto-2.jpg" alt="Yerianny junto al conejo blanco" loading="lazy">
-        </figure>
+        <!-- Foto 1: se abre como el espejo -->
+        <figure class="espejo"><img src="foto-1.jpg" width="1024" height="1536" alt="Yerianny en el País de las Maravillas"></figure>
 
-        <div class="suit-divider" aria-hidden="true">
-            <span class="suit-pill"><img src="deco-pica.webp" alt=""><img src="deco-corazon.webp" alt=""><img src="deco-trebol.webp" alt=""></span>
-        </div>
+        <!-- Vestimenta: del sombrero salen las cartas -->
+        <section class="section vestir">
+            <h2 class="script-title sube">Código de vestimenta</h2>
+            <p class="section-subtitle sube">Formal. El azul lo lleva solo la quinceañera.</p>
+            <button class="chistera" id="chistera" type="button" onclick="showDressCode()" aria-label="Ver ideas de vestimenta">
+                <span class="abanico"><img src="vestir-blanco1.jpg" alt=""><img src="vestir-lila2.jpg" alt=""><img src="vestir-crema1.jpg" alt=""><img src="vestir-rosa1.jpg" alt=""><img src="vestir-rosa2.jpg" alt=""></span>
+                <img class="copa" src="deco-sombrero.webp" alt="">
+            </button>
+            <button class="btn-alice" type="button" onclick="showDressCode()">Ver ideas</button>
+        </section>
+
+        <!-- QR: los palos de la baraja se barajan y lo forman -->
+        <section class="section album">
+            <h2 class="script-title sube">Comparte tus fotos</h2>
+            <p class="section-subtitle sube">Escanea el código y sube las que tomes en la fiesta.</p>
+            <button class="carta-qr" id="cartaQr" type="button" aria-label="Código QR del álbum. Toca para barajar otra vez">
+                <span class="esq">A<img src="deco-corazon.webp" alt=""></span><span class="esq fin">A<img src="deco-corazon.webp" alt=""></span>
+                <canvas id="qr" width="900" height="900"></canvas>
+            </button>
+            <button class="btn-alice claro" type="button" onclick="sharePhotos()">Subir fotos</button>
+        </section>
+
+        <figure class="espejo"><img src="foto-2.jpg" width="1024" height="1536" alt="Yerianny junto al conejo blanco" loading="lazy"></figure>
+
+        <!-- Regalos -->
+        <section class="section regalos">
+            <button class="caja" id="caja" type="button" onclick="showGifts()" aria-label="Ver opciones de regalo">
+                <img class="fondo" src="regalo-caja.webp" alt="">
+                <span class="salen"><img src="deco-carta-corazon.webp" alt=""><img src="deco-corazon.webp" alt=""><img src="deco-carta-pica.webp" alt=""></span>
+                <img class="frente" src="regalo-caja.webp" alt="">
+                <img class="tapa" src="regalo-tapa.webp" alt="">
+            </button>
+            <h2 class="script-title sube">Regalos</h2>
+            <p class="section-subtitle sube">Tu presencia es lo más importante. Si quieres tener un detalle conmigo, aquí tienes las opciones.</p>
+            <button class="btn-alice" type="button" onclick="showGifts()">Ver opciones</button>
+        </section>
 
         <!-- Confirmación -->
-        <section class="section rsvp-section">
-            <img src="deco-llave-corazon.webp" alt="" class="deco deco-heartkey float-b">
-            <h2 class="script-title">Confirma tu Asistencia</h2>
-            <div class="gold-rule"><span>♠</span></div>
-            <p class="section-subtitle">Tu respuesta me ayuda a preparar todo para recibirte</p>
-            <img src="deco-conejo.webp" alt="Conejo blanco con reloj" class="section-icon rabbit-icon hop">
-            <p class="late-note">¡Es tarde, es tarde! No faltes a esta cita.</p>
+        <section class="section confirmar">
+            <div class="pista" id="pista" aria-hidden="true"><img src="deco-conejo.webp" alt=""></div>
+            <h2 class="script-title sube">Confirma tu asistencia</h2>
+            <p class="section-subtitle sube">¡Es tarde, es tarde! El conejo ya va en camino y solo falta tu respuesta.</p>
             <!-- Confirmación del panel de Invitavale: se dibuja sola -->
             <div id="iv-confirmar" data-placeholder="Déjame un mensaje (opcional)"></div>
         </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="checker-band" aria-hidden="true"></div>
-            <div class="cat-stage" aria-hidden="true">
-                <img src="deco-gato.webp" alt="" class="footer-cat">
-                <span class="cat-shadow"></span>
-                <div class="cat-floor"></div>
-            </div>
-            <div class="footer-content">
+        <!-- Despedida: el gato se borra y queda la sonrisa -->
+        <footer class="final">
+            <figure class="espejo"><img src="foto-3.jpg" width="1024" height="1536" alt="Yerianny" loading="lazy"></figure>
+            <div class="adios">
+                <div class="gato" id="gato"><img src="deco-gato.webp" alt="Gato sonriente"><img class="sonrisa" src="deco-gato.webp" alt=""></div>
                 <p>Con cariño,</p>
                 <h3>Yerianny</h3>
-                <p class="footer-date">6 de Noviembre, 2027</p>
             </div>
-            <!-- Foto 3: última sección, debajo del texto -->
-            <figure class="photo-band footer-photo">
-                <img src="foto-3.jpg" alt="Yerianny" loading="lazy">
-            </figure>
         </footer>
     </main>
 
-    <!-- Modal Dress Code -->
-    <div id="dresscodeModal" class="modal-overlay" onclick="closeDressCodeModal(event)">
-        <div class="dresscode-modal" onclick="event.stopPropagation()">
-            <button class="modal-close" onclick="closeDressCodeModal()" aria-label="Cerrar">&times;</button>
-            <img src="deco-sombrero.webp" alt="" class="modal-hat">
-            <h2 class="modal-title-dark">Código de Vestimenta</h2>
-            <p class="modal-text-dark"><strong>Formal</strong></p>
-            <p class="modal-text-dark" style="margin-top:.4rem;font-size:1rem;">El color azul es exclusivo para la quinceañera</p>
-            <div class="dresscode-colors">
-                <span class="color-dot" style="background:#3F6FB0;" title="Azul: exclusivo para la quinceañera"></span>
-            </div>
+    <!-- Vestimenta -->
+    <div id="dresscodeModal" class="modal-overlay" onclick="closeModals()">
+        <div class="hoja-modal" role="dialog" aria-label="Código de vestimenta" onclick="event.stopPropagation()">
+            <button class="modal-close" type="button" onclick="closeModals()" aria-label="Cerrar">&times;</button>
+            <h2>Formal</h2>
+            <div class="looks"><img src="vestir-lila2.jpg" alt="Vestido largo lila"><img src="vestir-blanco1.jpg" alt="Camisa blanca y pantalón beige"><img src="vestir-crema1.jpg" alt="Vestido largo crema"><img src="vestir-rosa2.jpg" alt="Camisa rosada y pantalón beige"><img src="vestir-rosa1.jpg" alt="Vestido corto rosado"></div>
+            <p>El color azul es exclusivo para la quinceañera.</p>
+        </div>
+    </div>
+
+    <!-- Regalos -->
+    <div id="giftsModal" class="modal-overlay" onclick="closeModals()">
+        <div class="hoja-modal" role="dialog" aria-label="Opciones de regalo" onclick="event.stopPropagation()">
+            <button class="modal-close" type="button" onclick="closeModals()" aria-label="Cerrar">&times;</button>
+            <h2>Regalos</h2>
+            <h4>Sobre</h4><p>Puedes entregarlo el día de la fiesta.</p>
+            <h4>Transferencia</h4><p>Banco de ejemplo, cuenta de ahorros<br><b>000-000000-0</b><br>Yerianny Mercedes</p>
         </div>
     </div>
 
@@ -244,7 +234,9 @@
         } catch(e) {}
     })();
     </script>
-    <script src="JAVAB.js?v=yerianny2" defer></script>
+    <script src="qrcode.js" defer></script>
+    <script src="JAVAB.js?v=4" defer></script>
+    <script src="maravilla.js?v=4" defer></script>
     <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>

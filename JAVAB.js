@@ -12,8 +12,6 @@ const EVENT_DATE = new Date(document.body.dataset.ivFecha) /* la fecha va en <bo
 // AQUÍ VA ESTO: pega los enlaces reales cuando los tengas
 const MAPS_URL   = ''; // Google Maps del lugar
 const PHOTOS_URL = ''; // álbum para compartir fotos
-const RSVP_URL   = ''; // WhatsApp (https://wa.me/1809XXXXXXX?text=...) o formulario
-const GIFTS_URL  = ''; // mesa de regalos / cuenta
 
 document.addEventListener('DOMContentLoaded', function () {
     initializeCountdown();
@@ -262,15 +260,14 @@ function showDressCode() {
     if (modal) modal.style.display = 'flex';
 }
 
-function closeDressCodeModal() {
-    const modal = document.getElementById('dresscodeModal');
-    if (modal) modal.style.display = 'none';
-}
-
 function showGifts() {
-    openLink(GIFTS_URL);
+    document.getElementById('giftsModal').style.display = 'flex';
 }
 
+function closeModals() {
+    document.querySelectorAll('.modal-overlay').forEach(m => { m.style.display = 'none'; });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
 // Toast
 function showToast(title, message) {
